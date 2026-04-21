@@ -1,0 +1,352 @@
+:root {
+    --bg-color: #050508;
+    --stem-color: #1b4332;
+    --leaf-color: #2d6a4f;
+    --petal-primary: #ff4d6d;
+    --petal-secondary: #c9184a;
+    --petal-glow: rgba(255, 77, 109, 0.5);
+    --center-color: #ffb703;
+    --text-color: #ffffff;
+    --font-main: 'Outfit', sans-serif;
+    --font-arabic: 'Amiri', serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background: radial-gradient(circle at center, #1a1a2e 0%, var(--bg-color) 100%);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    font-family: var(--font-main);
+    overflow: hidden;
+    position: relative;
+}
+
+#particles-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+
+body::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background-image: radial-gradient(circle, #ffffff 1px, transparent 1px);
+    background-size: 80px 80px;
+    opacity: 0.08;
+    animation: backgroundMove 150s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes backgroundMove {
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(-100px, -100px);
+    }
+}
+
+.flower-container {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    height: 100%;
+    max-height: 900px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 10;
+    padding: 40px;
+    touch-action: manipulation;
+    margin: auto;
+}
+
+svg {
+    width: 100%;
+    height: auto;
+    max-height: 60vh;
+    flex-shrink: 0;
+    display: block;
+    margin: 0 auto;
+    overflow: visible;
+}
+
+
+.bouquet {
+    transform-origin: 100px 140px;
+    animation: bouquetSway 7s ease-in-out infinite;
+    filter: drop-shadow(0 0 30px rgba(0, 0, 0, 0.7));
+}
+
+@keyframes bouquetSway {
+
+    0%,
+    100% {
+        transform: rotate(-1.5deg);
+    }
+
+    50% {
+        transform: rotate(1.5deg);
+    }
+}
+
+.flower-unit {
+    transform-origin: var(--origin-x) var(--origin-y);
+    transform: rotate(var(--rotation));
+}
+
+.stem {
+    stroke: var(--stem-color);
+    stroke-width: 3;
+    fill: none;
+    stroke-linecap: round;
+    stroke-dasharray: 200;
+    stroke-dashoffset: 200;
+}
+
+.animate .f1 .stem {
+    animation: growStem 2s ease-out 0s forwards;
+}
+
+.animate .f2 .stem {
+    animation: growStem 2s ease-out 0.3s forwards;
+}
+
+.animate .f3 .stem {
+    animation: growStem 2s ease-out 0.6s forwards;
+}
+
+@keyframes growStem {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+.leaf {
+    fill: var(--leaf-color);
+    opacity: 0;
+    transform: scale(0);
+}
+
+.animate .leaf {
+    animation: bloom 1.2s ease-out forwards;
+}
+
+.animate .f1 .leaf {
+    animation-delay: 1.2s;
+    transform-origin: 85px 110px;
+}
+
+.animate .f2 .leaf {
+    animation-delay: 1.4s;
+    transform-origin: 100px 100px;
+}
+
+.animate .f3 .leaf {
+    animation-delay: 1.6s;
+    transform-origin: 115px 115px;
+}
+
+.petal {
+    fill: url(#petalGradient);
+    stroke: var(--petal-secondary);
+    stroke-width: 0.5;
+    opacity: 0;
+    filter: drop-shadow(0 0 12px var(--petal-glow));
+    transition: fill 0.6s ease;
+}
+
+.animate .petal {
+    animation: bloomPetal 1.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes bloomPetal {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(0deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(var(--rotate));
+    }
+}
+
+.animate .f1 .petal {
+    animation-delay: calc(1.8s + var(--p-delay, 0s));
+}
+
+.animate .f2 .petal {
+    animation-delay: calc(2.1s + var(--p-delay, 0s));
+}
+
+.animate .f3 .petal {
+    animation-delay: calc(2.4s + var(--p-delay, 0s));
+}
+
+.petal:nth-child(2) {
+    --p-delay: 0.1s;
+}
+
+.petal:nth-child(3) {
+    --p-delay: 0.2s;
+}
+
+.petal:nth-child(4) {
+    --p-delay: 0.3s;
+}
+
+.petal:nth-child(5) {
+    --p-delay: 0.4s;
+}
+
+.petal:nth-child(6) {
+    --p-delay: 0.5s;
+}
+
+.flower-center {
+    fill: var(--center-color);
+    opacity: 0;
+    transform: scale(0);
+    filter: brightness(1.3);
+}
+
+.animate .flower-center {
+    animation: bloom 0.8s ease-out forwards;
+}
+
+.animate .f1 .flower-center {
+    animation-delay: 2.6s;
+}
+
+.animate .f2 .flower-center {
+    animation-delay: 2.9s;
+}
+
+.animate .f3 .flower-center {
+    animation-delay: 3.2s;
+}
+
+@keyframes bloom {
+    0% {
+        opacity: 0;
+        transform: scale(0);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+.text-container {
+    margin-top: 4vh;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(20px);
+    width: 100%;
+}
+
+.animate .text-container {
+    animation: fadeInText 1.5s ease-out 3.5s forwards;
+}
+
+@keyframes fadeInText {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.text-for-you {
+    font-size: clamp(26px, 5vw, 48px);
+    font-weight: 500;
+    background: linear-gradient(to right, #fff, var(--petal-primary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.15);
+    margin-bottom: 15px;
+}
+
+.quote {
+    font-family: var(--font-arabic);
+    font-size: clamp(20px, 3.5vw, 32px);
+    color: rgba(255, 255, 255, 0.95);
+    max-width: 900px;
+    margin: 0 auto;
+    line-height: 1.6;
+    text-wrap: balance;
+}
+
+.hint {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.3);
+    margin-top: 4vh;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+
+@media (min-width: 1200px) {
+    svg {
+        max-height: 65vh;
+        max-width: 800px;
+    }
+
+    .text-container {
+        margin-top: 2vh;
+    }
+}
+
+@media (max-width: 768px) {
+    .flower-container {
+        padding: 20px;
+    }
+
+    svg {
+        max-height: 55vh;
+    }
+}
+
+@media (orientation: landscape) and (max-height: 600px) {
+    .flower-container {
+        flex-direction: row;
+        height: 100vh;
+        max-width: none;
+        padding: 20px;
+    }
+
+    svg {
+        width: 45%;
+        height: 90%;
+        max-height: none;
+    }
+
+    .text-container {
+        width: 55%;
+        margin-top: 0;
+    }
+}

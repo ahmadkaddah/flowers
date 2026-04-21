@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>باقة أزهار مبرمجة | Premium Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500&family=Amiri:ital@1&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <canvas id="particles-canvas"></canvas>
+
+    <div class="flower-container animate" id="flower-container">
+        <svg viewBox="0 0 200 150" id="flower-svg">
+            <defs>
+                <linearGradient id="petalGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:var(--petal-primary);stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:var(--petal-secondary);stop-opacity:1" />
+                </linearGradient>
+            </defs>
+
+            <!-- Bouquet Group -->
+            <g class="bouquet">
+                <!-- Flower 1 (Left) -->
+                <g class="flower-unit f1"
+                    style="--delay: 0s; --rotation: -15deg; --origin-x: 100px; --origin-y: 140px;">
+                    <path class="stem" d="M100 140 Q80 100 70 60" />
+                    <path class="leaf leaf-left" d="M85 110 Q70 105 75 95 Q82 102 85 110" />
+                    <g transform="translate(70, 60)">
+                        <g class="petals">
+                            <path class="petal" style="--rotate: 0deg;" d="M0 0 Q-10 -30 0 -40 Q10 -30 0 0" />
+                            <path class="petal" style="--rotate: 72deg;" d="M0 0 Q-10 -30 0 -40 Q10 -30 0 0" />
+                            <path class="petal" style="--rotate: 144deg;" d="M0 0 Q-10 -30 0 -40 Q10 -30 0 0" />
+                            <path class="petal" style="--rotate: 216deg;" d="M0 0 Q-10 -30 0 -40 Q10 -30 0 0" />
+                            <path class="petal" style="--rotate: 288deg;" d="M0 0 Q-10 -30 0 -40 Q10 -30 0 0" />
+                        </g>
+                        <circle class="flower-center" cx="0" cy="0" r="3" />
+                    </g>
+                </g>
+
+                <!-- Flower 2 (Center) -->
+                <g class="flower-unit f2"
+                    style="--delay: 0.5s; --rotation: 0deg; --origin-x: 100px; --origin-y: 140px;">
+                    <path class="stem" d="M100 140 Q100 90 100 40" />
+                    <path class="leaf leaf-right" d="M100 100 Q115 95 110 85 Q105 92 100 100" />
+                    <g transform="translate(100, 40)">
+                        <g class="petals">
+                            <path class="petal" style="--rotate: 0deg;" d="M0 0 Q-12 -35 0 -45 Q12 -35 0 0" />
+                            <path class="petal" style="--rotate: 60deg;" d="M0 0 Q-12 -35 0 -45 Q12 -35 0 0" />
+                            <path class="petal" style="--rotate: 120deg;" d="M0 0 Q-12 -35 0 -45 Q12 -35 0 0" />
+                            <path class="petal" style="--rotate: 180deg;" d="M0 0 Q-12 -35 0 -45 Q12 -35 0 0" />
+                            <path class="petal" style="--rotate: 240deg;" d="M0 0 Q-12 -35 0 -45 Q12 -35 0 0" />
+                            <path class="petal" style="--rotate: 300deg;" d="M0 0 Q-12 -35 0 -45 Q12 -35 0 0" />
+                        </g>
+                        <circle class="flower-center" cx="0" cy="0" r="4" />
+                    </g>
+                </g>
+
+                <!-- Flower 3 (Right) -->
+                <g class="flower-unit f3" style="--delay: 1s; --rotation: 15deg; --origin-x: 100px; --origin-y: 140px;">
+                    <path class="stem" d="M100 140 Q120 100 130 70" />
+                    <path class="leaf leaf-right" d="M115 115 Q130 110 125 100 Q118 107 115 115" />
+                    <g transform="translate(130, 70)">
+                        <g class="petals">
+                            <path class="petal" style="--rotate: 0deg;" d="M0 0 Q-10 -30 0 -40 Q10 -30 0 0" />
+                            <path class="petal" style="--rotate: 72deg;" d="M0 0 Q-10 -30 0 -40 Q10 -30 0 0" />
+                            <path class="petal" style="--rotate: 144deg;" d="M0 0 Q-10 -30 0 -40 Q10 -30 0 0" />
+                            <path class="petal" style="--rotate: 216deg;" d="M0 0 Q-10 -30 0 -40 Q10 -30 0 0" />
+                            <path class="petal" style="--rotate: 288deg;" d="M0 0 Q-10 -30 0 -40 Q10 -30 0 0" />
+                        </g>
+                        <circle class="flower-center" cx="0" cy="0" r="3" />
+                    </g>
+                </g>
+            </g>
+        </svg>
+
+        <div class="text-container">
+            <h1 class="text-for-you" id="dynamic-text">لكِ أجمل الباقات</h1>
+            <p class="quote" id="dynamic-quote">"الزهور هي لغة الحب التي لا تحتاج لمترجم"</p>
+            <p class="hint">انقر لإعادة الإزهار</p>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
