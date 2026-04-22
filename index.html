@@ -15,6 +15,20 @@
 <body>
     <canvas id="particles-canvas"></canvas>
 
+    <div class="top-actions">
+        <a href="gift.html" class="action-btn gift-btn" title="أرسل هدية">
+            🎁 <span>أرسل هدية</span>
+        </a>
+        <button class="action-btn share-btn" id="share-btn" title="شارك الباقة">
+            🔗 <span>شارك</span>
+        </button>
+        <button class="action-btn save-btn" id="save-btn" title="احفظ كصورة">
+            🖼 <span>احفظ</span>
+        </button>
+    </div>
+
+    <div class="toast" id="toast">تم نسخ الرابط ✓</div>
+
     <div class="flower-container animate" id="flower-container">
         <svg viewBox="0 0 200 150" id="flower-svg">
             <defs>
@@ -24,19 +38,13 @@
                 </linearGradient>
             </defs>
 
-            <g class="bouquet">
+            <g class="bouquet" id="bouquet-group">
                 <g class="flower-unit f1"
                     style="--delay: 0s; --rotation: -15deg; --origin-x: 100px; --origin-y: 140px;">
                     <path class="stem" d="M100 140 Q80 100 70 60" />
                     <path class="leaf leaf-left" d="M85 110 Q70 105 75 95 Q82 102 85 110" />
-                    <g transform="translate(70, 60)">
-                        <g class="petals">
-                            <path class="petal" style="--rotate: 0deg;" d="M0 0 Q-10 -30 0 -40 Q10 -30 0 0" />
-                            <path class="petal" style="--rotate: 72deg;" d="M0 0 Q-10 -30 0 -40 Q10 -30 0 0" />
-                            <path class="petal" style="--rotate: 144deg;" d="M0 0 Q-10 -30 0 -40 Q10 -30 0 0" />
-                            <path class="petal" style="--rotate: 216deg;" d="M0 0 Q-10 -30 0 -40 Q10 -30 0 0" />
-                            <path class="petal" style="--rotate: 288deg;" d="M0 0 Q-10 -30 0 -40 Q10 -30 0 0" />
-                        </g>
+                    <g class="flower-head" transform="translate(70, 60)">
+                        <g class="petals"></g>
                         <circle class="flower-center" cx="0" cy="0" r="3" />
                     </g>
                 </g>
@@ -45,30 +53,18 @@
                     style="--delay: 0.5s; --rotation: 0deg; --origin-x: 100px; --origin-y: 140px;">
                     <path class="stem" d="M100 140 Q100 90 100 40" />
                     <path class="leaf leaf-right" d="M100 100 Q115 95 110 85 Q105 92 100 100" />
-                    <g transform="translate(100, 40)">
-                        <g class="petals">
-                            <path class="petal" style="--rotate: 0deg;" d="M0 0 Q-12 -35 0 -45 Q12 -35 0 0" />
-                            <path class="petal" style="--rotate: 60deg;" d="M0 0 Q-12 -35 0 -45 Q12 -35 0 0" />
-                            <path class="petal" style="--rotate: 120deg;" d="M0 0 Q-12 -35 0 -45 Q12 -35 0 0" />
-                            <path class="petal" style="--rotate: 180deg;" d="M0 0 Q-12 -35 0 -45 Q12 -35 0 0" />
-                            <path class="petal" style="--rotate: 240deg;" d="M0 0 Q-12 -35 0 -45 Q12 -35 0 0" />
-                            <path class="petal" style="--rotate: 300deg;" d="M0 0 Q-12 -35 0 -45 Q12 -35 0 0" />
-                        </g>
+                    <g class="flower-head" transform="translate(100, 40)">
+                        <g class="petals"></g>
                         <circle class="flower-center" cx="0" cy="0" r="4" />
                     </g>
                 </g>
 
-                <g class="flower-unit f3" style="--delay: 1s; --rotation: 15deg; --origin-x: 100px; --origin-y: 140px;">
+                <g class="flower-unit f3"
+                    style="--delay: 1s; --rotation: 15deg; --origin-x: 100px; --origin-y: 140px;">
                     <path class="stem" d="M100 140 Q120 100 130 70" />
                     <path class="leaf leaf-right" d="M115 115 Q130 110 125 100 Q118 107 115 115" />
-                    <g transform="translate(130, 70)">
-                        <g class="petals">
-                            <path class="petal" style="--rotate: 0deg;" d="M0 0 Q-10 -30 0 -40 Q10 -30 0 0" />
-                            <path class="petal" style="--rotate: 72deg;" d="M0 0 Q-10 -30 0 -40 Q10 -30 0 0" />
-                            <path class="petal" style="--rotate: 144deg;" d="M0 0 Q-10 -30 0 -40 Q10 -30 0 0" />
-                            <path class="petal" style="--rotate: 216deg;" d="M0 0 Q-10 -30 0 -40 Q10 -30 0 0" />
-                            <path class="petal" style="--rotate: 288deg;" d="M0 0 Q-10 -30 0 -40 Q10 -30 0 0" />
-                        </g>
+                    <g class="flower-head" transform="translate(130, 70)">
+                        <g class="petals"></g>
                         <circle class="flower-center" cx="0" cy="0" r="3" />
                     </g>
                 </g>
@@ -82,6 +78,7 @@
         </div>
     </div>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="main.js"></script>
 </body>
 

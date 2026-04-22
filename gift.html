@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أرسل باقة هدية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500&family=Amiri:ital@1&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="gift.css">
+</head>
+
+<body class="gift-page">
+    <canvas id="particles-canvas"></canvas>
+
+    <div class="gift-wrapper">
+        <a href="index.html" class="back-btn">← العودة</a>
+
+        <div class="gift-card">
+            <div class="gift-header">
+                <span class="gift-icon">🌸</span>
+                <h1>أرسل باقة هدية</h1>
+                <p>اصنع لحظة جميلة لشخص تحبه</p>
+            </div>
+
+            <div class="gift-form">
+                <div class="form-group">
+                    <label>اسم المستلم</label>
+                    <input type="text" id="recipient-name" placeholder="مثال: سارة، أمي، حبيبتي..." maxlength="30" />
+                </div>
+
+                <div class="form-group">
+                    <label>رسالتك الخاصة <span class="optional">(اختياري)</span></label>
+                    <textarea id="custom-message" placeholder="اكتب رسالتك هنا..." maxlength="120" rows="3"></textarea>
+                    <span class="char-count"><span id="msg-count">0</span>/120</span>
+                </div>
+
+                <div class="form-group">
+                    <label>اختر لون الباقة</label>
+                    <div class="theme-picker" id="theme-picker">
+                        <button class="theme-swatch active" data-theme="0" style="--c1:#ff4d6d;--c2:#c9184a;" title="وردي">
+                            <span class="swatch-dot"></span>
+                        </button>
+                        <button class="theme-swatch" data-theme="1" style="--c1:#7b2cbf;--c2:#5a189a;" title="بنفسجي">
+                            <span class="swatch-dot"></span>
+                        </button>
+                        <button class="theme-swatch" data-theme="2" style="--c1:#fb8500;--c2:#ffb703;" title="برتقالي">
+                            <span class="swatch-dot"></span>
+                        </button>
+                        <button class="theme-swatch" data-theme="3" style="--c1:#4cc9f0;--c2:#4361ee;" title="أزرق">
+                            <span class="swatch-dot"></span>
+                        </button>
+                        <button class="theme-swatch" data-theme="4" style="--c1:#ffafcc;--c2:#ffc8dd;" title="زهري فاتح">
+                            <span class="swatch-dot"></span>
+                        </button>
+                        <button class="theme-swatch" data-theme="5" style="--c1:#00f5d4;--c2:#00bbf9;" title="فيروزي">
+                            <span class="swatch-dot"></span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>شكل الزهرة</label>
+                    <div class="flower-type-picker" id="flower-type-picker">
+                        <button class="flower-type-btn active" data-type="0" title="زهرة كلاسيكية">🌸</button>
+                        <button class="flower-type-btn" data-type="1" title="وردة">🌹</button>
+                        <button class="flower-type-btn" data-type="2" title="زهرة قطر">🌼</button>
+                        <button class="flower-type-btn" data-type="3" title="زهرة كرز">🌺</button>
+                    </div>
+                </div>
+
+                <div class="link-preview" id="link-preview">
+                    <span class="link-label">رابط الهدية:</span>
+                    <span class="link-text" id="link-text">...</span>
+                </div>
+
+                <div class="gift-actions">
+                    <button class="btn-copy" id="copy-btn">نسخ الرابط 🔗</button>
+                    <a class="btn-preview" id="preview-btn" href="#" target="_blank">معاينة 👁</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">تم نسخ الرابط ✓</div>
+
+    <script src="gift.js"></script>
+</body>
+
+</html>

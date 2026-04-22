@@ -360,3 +360,69 @@ svg {
         margin-top: 0;
     }
 }
+
+.top-actions {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    display: flex;
+    gap: 10px;
+    z-index: 100;
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 16px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-family: var(--font-main);
+    cursor: pointer;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.85);
+    backdrop-filter: blur(10px);
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+.action-btn:hover {
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    transform: translateY(-1px);
+}
+.gift-btn { border-color: rgba(255,77,109,0.4); }
+.gift-btn:hover { background: rgba(255,77,109,0.2); }
+.save-btn { border-color: rgba(255,183,3,0.4); }
+.save-btn:hover { background: rgba(255,183,3,0.15); }
+.save-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: rgba(30,30,40,0.95);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-size: 14px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+    z-index: 999;
+    backdrop-filter: blur(10px);
+    white-space: nowrap;
+}
+.toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 480px) {
+    .action-btn span { display: none; }
+    .action-btn { padding: 10px 12px; font-size: 16px; }
+    .top-actions { top: 12px; left: 12px; gap: 8px; }
+}
