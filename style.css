@@ -25,10 +25,10 @@ body {
     justify-content: center;
     align-items: center;
     width: 100vw;
-    height: 100vh;
-    height: 100dvh;
+    min-height: 100vh;
+    min-height: 100dvh;
     font-family: var(--font-main);
-    overflow: hidden;
+    overflow-x: hidden;
     position: relative;
 }
 
@@ -45,9 +45,9 @@ body {
 
 body::before {
     content: '';
-    position: absolute;
-    width: 200%;
-    height: 200%;
+    position: fixed;
+    width: 100%;
+    height: 100%;
     background-image: radial-gradient(circle, #ffffff 1px, transparent 1px);
     background-size: 80px 80px;
     opacity: 0.08;
@@ -80,6 +80,7 @@ body::before {
     padding: 40px;
     touch-action: manipulation;
     margin: auto;
+    box-sizing: border-box;
 }
 
 svg {
@@ -293,12 +294,14 @@ svg {
 
 .quote {
     font-family: var(--font-arabic);
-    font-size: clamp(20px, 3.5vw, 32px);
+    font-size: clamp(16px, 3.5vw, 32px);
     color: rgba(255, 255, 255, 0.95);
-    max-width: 900px;
+    max-width: 100%;
     margin: 0 auto;
     line-height: 1.6;
     text-wrap: balance;
+    word-break: break-word;
+    padding: 0 10px;
 }
 
 .hint {
@@ -323,11 +326,18 @@ svg {
 
 @media (max-width: 768px) {
     .flower-container {
-        padding: 20px;
+        padding: 16px;
+        max-height: none;
+        height: auto;
+        min-height: 100dvh;
     }
 
     svg {
-        max-height: 55vh;
+        max-height: 50vh;
+    }
+
+    .text-container {
+        margin-top: 2vh;
     }
 }
 
