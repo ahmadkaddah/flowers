@@ -1,4 +1,12 @@
+<div align="center">
+
 # 💐 flowers — باقة أزهار مبرمجة
+
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
+
+</div>
+
+---
 
 A coded flower bouquet you can send as a gift, share with a link, or save as an image.
 
@@ -16,12 +24,12 @@ A coded flower bouquet you can send as a gift, share with a link, or save as an 
 
 ## Built with | التقنيات المستخدمة
 
-- HTML
-- CSS
-- JavaScript
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
 
-## Run locally | التشغيل محلياً
+---
 
-Open `index.html` in your browser.
+<div align="center">
 
-افتح ملف `index.html` في المتصفح.
+Made by [Ahmad Kaddah](https://github.com/ahmadkaddah) ✨
+
+</div>
