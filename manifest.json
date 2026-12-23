@@ -1,0 +1,17 @@
+{
+  "name": "flowers — باقة أزهار مبرمجة",
+  "short_name": "flowers",
+  "description": "أهدِ من تحب باقة زهور متحركة برسالة خاصة وصوت هادئ وبطاقة هدية فاخرة",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#05050a",
+  "theme_color": "#0b0b14",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

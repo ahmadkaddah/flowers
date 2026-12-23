@@ -4,82 +4,81 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>باقة أزهار مبرمجة | Premium Edition</title>
+    <meta name="description" content="باقة أزهار مبرمجة — أهدِ من تحب باقة زهور متحركة برسالة خاصة وصوت هادئ وبطاقة هدية فاخرة">
+    <meta name="theme-color" content="#0b0b14">
+    <title>باقة أزهار مبرمجة | Premium Bouquet</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
+    <link rel="manifest" href="./manifest.json">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500&family=Amiri:ital@1&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
 </head>
 
-<body>
+<body data-sky="night">
     <canvas id="particles-canvas"></canvas>
 
-    <div class="top-actions">
-        <a href="gift.html" class="action-btn gift-btn" title="أرسل هدية">
+    <!-- Cinematic Gift Envelope Reveal Overlay (Shown for Personalized Gift Links) -->
+    <div id="envelope-overlay" class="envelope-overlay hidden" role="dialog" aria-modal="true">
+        <div class="envelope-card">
+            <div class="wax-seal" aria-hidden="true">💐</div>
+            <span id="env-occasion" class="env-occasion">هدية خاصة</span>
+            <h2 id="env-title" class="env-title">لديك باقة زهور!</h2>
+            <p id="env-from" class="env-from"></p>
+            <button id="open-envelope-btn" class="open-env-btn" type="button">
+                ✨ افتح هديتك
+            </button>
+        </div>
+    </div>
+
+    <!-- Top Action Bar -->
+    <nav class="top-actions" aria-label="Actions">
+        <a href="./gift.html" class="action-btn gift-btn" title="أرسل هدية">
             🎁 <span>أرسل هدية</span>
         </a>
-        <button class="action-btn share-btn" id="share-btn" title="شارك الباقة">
+        <button type="button" class="action-btn share-btn" id="share-btn" title="شارك الباقة">
             🔗 <span>شارك</span>
         </button>
-        <button class="action-btn save-btn" id="save-btn" title="احفظ كصورة">
-            🖼 <span>احفظ</span>
+        <button type="button" class="action-btn save-btn" id="save-btn" title="احفظ بطاقة هدية PNG">
+            🖼 <span>احفظ بطاقة</span>
         </button>
+        <button type="button" class="action-btn sound-btn" id="sound-btn" title="تشغيل/كتم النغمات">
+            🔇 <span id="sound-label">الصوت</span>
+        </button>
+    </nav>
+
+    <!-- Main Animated Bouquet Stage -->
+    <main class="flower-container" id="flower-container">
+        <div class="bouquet-glow" aria-hidden="true"></div>
+        <svg viewBox="0 0 240 205" id="flower-svg" aria-label="باقة أزهار متحركة"></svg>
+
+        <div class="text-container">
+            <div id="gift-meta-badges" class="gift-meta-badges hidden">
+                <span id="badge-to" class="meta-badge hidden"></span>
+                <span id="badge-occ" class="meta-badge occ hidden"></span>
+            </div>
+            <h1 class="text-for-you" id="dynamic-text">لكِ أجمل الباقات</h1>
+            <p class="quote" id="dynamic-quote">«الزهور هي لغة الحب التي لا تحتاج لمترجم»</p>
+            <p id="from-signature" class="from-signature hidden"></p>
+            <p class="hint">انقر على الباقة لإعادة الإزهار</p>
+        </div>
+    </main>
+
+    <!-- Floating Quick Customizer Dock -->
+    <div class="customizer-dock" id="customizer-dock">
+        <div class="dock-group" id="dock-themes" title="تغيير اللون"></div>
+        <div class="dock-sep"></div>
+        <div class="dock-group" id="dock-flowers" title="تغيير نوع الزهرة"></div>
+        <div class="dock-sep"></div>
+        <div class="dock-group" id="dock-skies" title="تغيير الجو"></div>
     </div>
 
     <div class="toast" id="toast">تم نسخ الرابط ✓</div>
 
-    <div class="flower-container animate" id="flower-container">
-        <svg viewBox="0 0 200 150" id="flower-svg">
-            <defs>
-                <linearGradient id="petalGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" style="stop-color:var(--petal-primary);stop-opacity:1" />
-                    <stop offset="100%" style="stop-color:var(--petal-secondary);stop-opacity:1" />
-                </linearGradient>
-            </defs>
-
-            <g class="bouquet" id="bouquet-group">
-                <g class="flower-unit f1"
-                    style="--delay: 0s; --rotation: -15deg; --origin-x: 100px; --origin-y: 140px;">
-                    <path class="stem" d="M100 140 Q80 100 70 60" />
-                    <path class="leaf leaf-left" d="M85 110 Q70 105 75 95 Q82 102 85 110" />
-                    <g class="flower-head" transform="translate(70, 60)">
-                        <g class="petals"></g>
-                        <circle class="flower-center" cx="0" cy="0" r="3" />
-                    </g>
-                </g>
-
-                <g class="flower-unit f2"
-                    style="--delay: 0.5s; --rotation: 0deg; --origin-x: 100px; --origin-y: 140px;">
-                    <path class="stem" d="M100 140 Q100 90 100 40" />
-                    <path class="leaf leaf-right" d="M100 100 Q115 95 110 85 Q105 92 100 100" />
-                    <g class="flower-head" transform="translate(100, 40)">
-                        <g class="petals"></g>
-                        <circle class="flower-center" cx="0" cy="0" r="4" />
-                    </g>
-                </g>
-
-                <g class="flower-unit f3"
-                    style="--delay: 1s; --rotation: 15deg; --origin-x: 100px; --origin-y: 140px;">
-                    <path class="stem" d="M100 140 Q120 100 130 70" />
-                    <path class="leaf leaf-right" d="M115 115 Q130 110 125 100 Q118 107 115 115" />
-                    <g class="flower-head" transform="translate(130, 70)">
-                        <g class="petals"></g>
-                        <circle class="flower-center" cx="0" cy="0" r="3" />
-                    </g>
-                </g>
-            </g>
-        </svg>
-
-        <div class="text-container">
-            <h1 class="text-for-you" id="dynamic-text">لكِ أجمل الباقات</h1>
-            <p class="quote" id="dynamic-quote">"الزهور هي لغة الحب التي لا تحتاج لمترجم"</p>
-            <p class="hint">انقر لإعادة الإزهار</p>
-        </div>
-    </div>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <script src="main.js"></script>
+    <script src="./js/config.js"></script>
+    <script src="./js/bouquet.js"></script>
+    <script src="./js/audio.js"></script>
+    <script src="./main.js"></script>
 </body>
 
 </html>
